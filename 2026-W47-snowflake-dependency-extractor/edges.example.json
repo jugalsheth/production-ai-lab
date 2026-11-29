@@ -1,0 +1,329 @@
+{
+  "edges": [
+    {
+      "first_seen": "2026-11-16T09:12:00Z",
+      "last_seen": "2026-11-16T09:12:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q04"
+      ],
+      "relation": "reads",
+      "source": "LAB_DEMO.MART.CUSTOMER_360",
+      "source_domain": "View",
+      "target": "LAB_DEMO.RAW.CUSTOMERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T09:12:00Z",
+      "last_seen": "2026-11-16T09:12:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q04"
+      ],
+      "relation": "reads",
+      "source": "LAB_DEMO.MART.CUSTOMER_360",
+      "source_domain": "View",
+      "target": "LAB_DEMO.RAW.ORDERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T09:20:00Z",
+      "last_seen": "2026-11-16T09:20:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q05"
+      ],
+      "relation": "writes",
+      "source": "LAB_DEMO.MART.ORDER_SUMMARY",
+      "source_domain": "Table",
+      "target": "LAB_DEMO.MART.DAILY_TOTALS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T09:00:02Z",
+      "last_seen": "2026-11-16T09:00:02Z",
+      "query_count": 1,
+      "query_ids": [
+        "q02"
+      ],
+      "relation": "writes",
+      "source": "LAB_DEMO.OPS.LOAD_ORDERS",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.MART.ORDER_SUMMARY",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T09:00:02Z",
+      "last_seen": "2026-11-16T09:00:02Z",
+      "query_count": 1,
+      "query_ids": [
+        "q02"
+      ],
+      "relation": "reads",
+      "source": "LAB_DEMO.OPS.LOAD_ORDERS",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.RAW.ORDERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T09:00:05Z",
+      "last_seen": "2026-11-16T09:00:05Z",
+      "query_count": 1,
+      "query_ids": [
+        "q03"
+      ],
+      "relation": "writes",
+      "source": "LAB_DEMO.OPS.LOAD_ORDERS",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.RAW.ORDERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T10:00:03Z",
+      "last_seen": "2026-11-16T10:00:03Z",
+      "query_count": 1,
+      "query_ids": [
+        "q08"
+      ],
+      "relation": "writes",
+      "source": "LAB_DEMO.OPS.REFRESH_MART",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.MART.CUSTOMER_PROFILE",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T10:00:03Z",
+      "last_seen": "2026-11-16T10:00:03Z",
+      "query_count": 1,
+      "query_ids": [
+        "q08"
+      ],
+      "relation": "reads",
+      "source": "LAB_DEMO.OPS.REFRESH_MART",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.RAW.CUSTOMERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T10:00:03Z",
+      "last_seen": "2026-11-16T10:00:03Z",
+      "query_count": 1,
+      "query_ids": [
+        "q08"
+      ],
+      "relation": "writes",
+      "source": "LAB_DEMO.RAW.CUSTOMERS",
+      "source_domain": "Table",
+      "target": "LAB_DEMO.MART.CUSTOMER_PROFILE",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T09:00:02Z",
+      "last_seen": "2026-11-16T12:15:00Z",
+      "query_count": 2,
+      "query_ids": [
+        "q02",
+        "q16"
+      ],
+      "relation": "writes",
+      "source": "LAB_DEMO.RAW.ORDERS",
+      "source_domain": "Table",
+      "target": "LAB_DEMO.MART.ORDER_SUMMARY",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T09:20:00Z",
+      "last_seen": "2026-11-16T09:20:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q05"
+      ],
+      "relation": "writes",
+      "source": "query:q05",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.MART.DAILY_TOTALS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T09:20:00Z",
+      "last_seen": "2026-11-16T09:20:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q05"
+      ],
+      "relation": "reads",
+      "source": "query:q05",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.MART.ORDER_SUMMARY",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T09:31:00Z",
+      "last_seen": "2026-11-16T09:31:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q06"
+      ],
+      "relation": "reads",
+      "source": "query:q06",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.RAW.LEGACY_EVENTS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T10:15:00Z",
+      "last_seen": "2026-11-16T10:15:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q09"
+      ],
+      "relation": "reads",
+      "source": "query:q09",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.RAW.ORDERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T10:22:00Z",
+      "last_seen": "2026-11-16T10:22:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q10"
+      ],
+      "relation": "writes",
+      "source": "query:q10",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.RAW.ORDERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T10:22:00Z",
+      "last_seen": "2026-11-16T10:22:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q10"
+      ],
+      "relation": "reads",
+      "source": "query:q10",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.STAGES.INBOUND",
+      "target_domain": "Stage"
+    },
+    {
+      "first_seen": "2026-11-16T11:05:00Z",
+      "last_seen": "2026-11-16T11:05:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q12"
+      ],
+      "relation": "reads",
+      "source": "query:q12",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.RAW.ORDERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T11:20:00Z",
+      "last_seen": "2026-11-16T11:20:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q13"
+      ],
+      "relation": "writes",
+      "source": "query:q13",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.RAW.ORDERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T11:40:00Z",
+      "last_seen": "2026-11-16T11:40:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q14"
+      ],
+      "relation": "reads",
+      "source": "query:q14",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.FNS.NORMALIZE_EMAIL",
+      "target_domain": "Function"
+    },
+    {
+      "first_seen": "2026-11-16T11:40:00Z",
+      "last_seen": "2026-11-16T11:40:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q14"
+      ],
+      "relation": "reads",
+      "source": "query:q14",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.RAW.CUSTOMERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T12:00:00Z",
+      "last_seen": "2026-11-16T12:00:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q15"
+      ],
+      "relation": "reads",
+      "source": "query:q15",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.MART.DAILY_TOTALS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T12:15:00Z",
+      "last_seen": "2026-11-16T12:15:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q16"
+      ],
+      "relation": "writes",
+      "source": "query:q16",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.MART.ORDER_SUMMARY",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-11-16T12:15:00Z",
+      "last_seen": "2026-11-16T12:15:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q16"
+      ],
+      "relation": "reads",
+      "source": "query:q16",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.RAW.ORDERS",
+      "target_domain": "Table"
+    }
+  ],
+  "meta": {
+    "ddl_operations": [
+      {
+        "object": "LAB_DEMO.RAW.LEGACY_EVENTS",
+        "object_domain": "Table",
+        "operation": "DROP",
+        "query_id": "q11"
+      }
+    ],
+    "edges": 23,
+    "fixture_window": {
+      "end": "2026-11-17T00:00:00Z",
+      "start": "2026-11-10T00:00:00Z"
+    },
+    "max_query_start_time": "2026-11-16T12:15:00Z",
+    "mode": "fixture",
+    "procedures_seen": 2,
+    "query_history_count": null,
+    "rows_read": 16,
+    "window_covered": {
+      "end": "2026-11-16T12:15:00Z",
+      "start": "2026-11-16T09:00:00Z"
+    },
+    "window_days": 7
+  }
+}

@@ -1,0 +1,26 @@
+digraph dependencies {
+  rankdir=LR;
+  label="Snowflake dependency graph — 11 nodes, 10 edges, 1 cycle(s), 1 dead end(s)";
+  labelloc=t;
+  "LAB_DEMO.MART.CYCLE_A|Table" [shape=cylinder, label="CYCLE_A\nTable"];
+  "LAB_DEMO.MART.CYCLE_B|Table" [shape=cylinder, label="CYCLE_B\nTable"];
+  "LAB_DEMO.MART.CYCLE_C|Table" [shape=cylinder, label="CYCLE_C\nTable"];
+  "LAB_DEMO.MART.DEAD_END|Table" [shape=cylinder, label="DEAD_END\nTable", color=red, penwidth=2];
+  "LAB_DEMO.MART.REPORT_V|View" [shape=ellipse, label="REPORT_V\nView"];
+  "LAB_DEMO.OPS.LOAD_CYCLE|Procedure" [shape=box, label="LOAD_CYCLE\nProcedure"];
+  "LAB_DEMO.RAW.GONE_TABLE|Table" [shape=cylinder, label="GONE_TABLE\nTable", color=grey, style="dashed,filled", fillcolor="#eeeeee"];
+  "LAB_DEMO.RAW.ORPHAN_READ|Table" [shape=cylinder, label="ORPHAN_READ\nTable"];
+  "LAB_DEMO.RAW.SOURCE_A|Table" [shape=cylinder, label="SOURCE_A\nTable"];
+  "query:q1|Query" [shape=diamond, label="q1\nQuery", color=grey];
+  "query:q2|Query" [shape=diamond, label="q2\nQuery", color=grey];
+  "LAB_DEMO.MART.CYCLE_A|Table" -> "LAB_DEMO.MART.CYCLE_B|Table" [label="writes", style=solid, color=red, penwidth=2];
+  "LAB_DEMO.MART.CYCLE_B|Table" -> "LAB_DEMO.MART.CYCLE_C|Table" [label="writes", style=solid, color=red, penwidth=2];
+  "LAB_DEMO.MART.CYCLE_B|Table" -> "LAB_DEMO.MART.DEAD_END|Table" [label="writes", style=solid];
+  "LAB_DEMO.MART.CYCLE_C|Table" -> "LAB_DEMO.MART.CYCLE_A|Table" [label="writes", style=solid, color=red, penwidth=2];
+  "LAB_DEMO.MART.REPORT_V|View" -> "LAB_DEMO.MART.CYCLE_B|Table" [label="reads", style=dashed];
+  "LAB_DEMO.OPS.LOAD_CYCLE|Procedure" -> "LAB_DEMO.MART.CYCLE_A|Table" [label="writes", style=solid];
+  "LAB_DEMO.OPS.LOAD_CYCLE|Procedure" -> "LAB_DEMO.RAW.SOURCE_A|Table" [label="reads", style=dashed];
+  "LAB_DEMO.RAW.SOURCE_A|Table" -> "LAB_DEMO.MART.CYCLE_A|Table" [label="writes", style=solid];
+  "query:q1|Query" -> "LAB_DEMO.RAW.ORPHAN_READ|Table" [label="reads", style=dashed];
+  "query:q2|Query" -> "LAB_DEMO.RAW.GONE_TABLE|Table" [label="reads", style=dashed];
+}

@@ -19,6 +19,16 @@ Parity checks. Failure modes. Cost. Latency. If it only works in the demo, it do
 
 Does the AI actually work, and how would you know? Flagship: an open-source Snowflake dependency mapper, built in four weekly slices.
 
+## Weeks
+
+| Week | Module | What it proved |
+| --- | --- | --- |
+| 2026-W47 | [Snowflake dependency extractor](2026-W47-snowflake-dependency-extractor/) | `ACCESS_HISTORY` already knows every dependency — the extractor just reads it. 23 edges from 16 synthetic queries, parity 4/4. |
+| 2026-W48 | [Snowflake dependency graph](2026-W48-snowflake-dependency-graph/) | Edges become a picture you can argue with. The fixture graph (11 nodes, 10 edges) has 1 cycle and 1 dead end; the W1 demo graph (20 nodes, 23 edges) has 0 cycles and its biggest blast radius is a stage, not a table. Parity 5/5. |
+
+Next: W3 — unused-procedure detection (Dec 4).
+
+
 ## The rule
 
 Original work, in my own code. Green jobs lie — the lab is where I prove it, one week at a time.

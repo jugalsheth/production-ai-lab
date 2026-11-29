@@ -1,0 +1,291 @@
+{
+  "components": [
+    [
+      [
+        "LAB_DEMO.RAW.GONE_TABLE",
+        "Table"
+      ],
+      [
+        "query:q2",
+        "Query"
+      ]
+    ],
+    [
+      [
+        "LAB_DEMO.RAW.ORPHAN_READ",
+        "Table"
+      ],
+      [
+        "query:q1",
+        "Query"
+      ]
+    ],
+    [
+      [
+        "LAB_DEMO.MART.CYCLE_A",
+        "Table"
+      ],
+      [
+        "LAB_DEMO.MART.CYCLE_B",
+        "Table"
+      ],
+      [
+        "LAB_DEMO.MART.CYCLE_C",
+        "Table"
+      ],
+      [
+        "LAB_DEMO.MART.DEAD_END",
+        "Table"
+      ],
+      [
+        "LAB_DEMO.MART.REPORT_V",
+        "View"
+      ],
+      [
+        "LAB_DEMO.OPS.LOAD_CYCLE",
+        "Procedure"
+      ],
+      [
+        "LAB_DEMO.RAW.SOURCE_A",
+        "Table"
+      ]
+    ]
+  ],
+  "cycles": [
+    [
+      [
+        "LAB_DEMO.MART.CYCLE_A",
+        "Table"
+      ],
+      [
+        "LAB_DEMO.MART.CYCLE_B",
+        "Table"
+      ],
+      [
+        "LAB_DEMO.MART.CYCLE_C",
+        "Table"
+      ]
+    ]
+  ],
+  "dead_ends": [
+    [
+      "LAB_DEMO.MART.DEAD_END",
+      "Table"
+    ]
+  ],
+  "dropped": [
+    [
+      "LAB_DEMO.RAW.GONE_TABLE",
+      "Table"
+    ]
+  ],
+  "edges": [
+    {
+      "relation": "writes",
+      "source": "LAB_DEMO.MART.CYCLE_A",
+      "source_domain": "Table",
+      "target": "LAB_DEMO.MART.CYCLE_B",
+      "target_domain": "Table"
+    },
+    {
+      "relation": "writes",
+      "source": "LAB_DEMO.MART.CYCLE_B",
+      "source_domain": "Table",
+      "target": "LAB_DEMO.MART.CYCLE_C",
+      "target_domain": "Table"
+    },
+    {
+      "relation": "writes",
+      "source": "LAB_DEMO.MART.CYCLE_B",
+      "source_domain": "Table",
+      "target": "LAB_DEMO.MART.DEAD_END",
+      "target_domain": "Table"
+    },
+    {
+      "relation": "writes",
+      "source": "LAB_DEMO.MART.CYCLE_C",
+      "source_domain": "Table",
+      "target": "LAB_DEMO.MART.CYCLE_A",
+      "target_domain": "Table"
+    },
+    {
+      "relation": "reads",
+      "source": "LAB_DEMO.MART.REPORT_V",
+      "source_domain": "View",
+      "target": "LAB_DEMO.MART.CYCLE_B",
+      "target_domain": "Table"
+    },
+    {
+      "relation": "writes",
+      "source": "LAB_DEMO.OPS.LOAD_CYCLE",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.MART.CYCLE_A",
+      "target_domain": "Table"
+    },
+    {
+      "relation": "reads",
+      "source": "LAB_DEMO.OPS.LOAD_CYCLE",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.RAW.SOURCE_A",
+      "target_domain": "Table"
+    },
+    {
+      "relation": "writes",
+      "source": "LAB_DEMO.RAW.SOURCE_A",
+      "source_domain": "Table",
+      "target": "LAB_DEMO.MART.CYCLE_A",
+      "target_domain": "Table"
+    },
+    {
+      "relation": "reads",
+      "source": "query:q1",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.RAW.ORPHAN_READ",
+      "target_domain": "Table"
+    },
+    {
+      "relation": "reads",
+      "source": "query:q2",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.RAW.GONE_TABLE",
+      "target_domain": "Table"
+    }
+  ],
+  "nodes": [
+    {
+      "domain": "Table",
+      "downstream": 4,
+      "name": "LAB_DEMO.MART.CYCLE_A",
+      "upstream": 4
+    },
+    {
+      "domain": "Table",
+      "downstream": 4,
+      "name": "LAB_DEMO.MART.CYCLE_B",
+      "upstream": 4
+    },
+    {
+      "domain": "Table",
+      "downstream": 4,
+      "name": "LAB_DEMO.MART.CYCLE_C",
+      "upstream": 4
+    },
+    {
+      "domain": "Table",
+      "downstream": 0,
+      "name": "LAB_DEMO.MART.DEAD_END",
+      "upstream": 5
+    },
+    {
+      "domain": "View",
+      "downstream": 0,
+      "name": "LAB_DEMO.MART.REPORT_V",
+      "upstream": 5
+    },
+    {
+      "domain": "Procedure",
+      "downstream": 5,
+      "name": "LAB_DEMO.OPS.LOAD_CYCLE",
+      "upstream": 1
+    },
+    {
+      "domain": "Table",
+      "downstream": 1,
+      "name": "LAB_DEMO.RAW.GONE_TABLE",
+      "upstream": 0
+    },
+    {
+      "domain": "Table",
+      "downstream": 1,
+      "name": "LAB_DEMO.RAW.ORPHAN_READ",
+      "upstream": 0
+    },
+    {
+      "domain": "Table",
+      "downstream": 6,
+      "name": "LAB_DEMO.RAW.SOURCE_A",
+      "upstream": 0
+    },
+    {
+      "domain": "Query",
+      "downstream": 0,
+      "name": "query:q1",
+      "upstream": 1
+    },
+    {
+      "domain": "Query",
+      "downstream": 0,
+      "name": "query:q2",
+      "upstream": 1
+    }
+  ],
+  "read_modify_write": [],
+  "summary": {
+    "component_sizes": [
+      7,
+      2,
+      2
+    ],
+    "components": 3,
+    "cycle_count": 1,
+    "cycles": [
+      [
+        [
+          "LAB_DEMO.MART.CYCLE_A",
+          "Table"
+        ],
+        [
+          "LAB_DEMO.MART.CYCLE_B",
+          "Table"
+        ],
+        [
+          "LAB_DEMO.MART.CYCLE_C",
+          "Table"
+        ]
+      ]
+    ],
+    "dead_ends": [
+      [
+        "LAB_DEMO.MART.DEAD_END",
+        "Table"
+      ]
+    ],
+    "dropped": [
+      [
+        "LAB_DEMO.RAW.GONE_TABLE",
+        "Table"
+      ]
+    ],
+    "edges": 10,
+    "largest_blast_radius": {
+      "downstream": 6,
+      "node": [
+        "LAB_DEMO.RAW.SOURCE_A",
+        "Table"
+      ]
+    },
+    "nodes": 11,
+    "read_modify_write": [],
+    "read_modify_write_count": 0,
+    "unfed_reads": [
+      [
+        "LAB_DEMO.RAW.ORPHAN_READ",
+        "Table"
+      ],
+      [
+        "LAB_DEMO.RAW.SOURCE_A",
+        "Table"
+      ]
+    ]
+  },
+  "unfed_reads": [
+    [
+      "LAB_DEMO.RAW.ORPHAN_READ",
+      "Table"
+    ],
+    [
+      "LAB_DEMO.RAW.SOURCE_A",
+      "Table"
+    ]
+  ]
+}
