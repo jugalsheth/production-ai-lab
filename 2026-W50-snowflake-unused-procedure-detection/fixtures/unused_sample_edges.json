@@ -1,0 +1,138 @@
+{
+  "edges": [
+    {
+      "first_seen": "2026-12-08T09:00:00Z",
+      "last_seen": "2026-12-08T09:00:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q1"
+      ],
+      "relation": "reads",
+      "source": "LAB_DEMO.OPS.ACTIVE_LOAD",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.RAW.ORDERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-12-08T09:00:00Z",
+      "last_seen": "2026-12-08T09:00:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q1"
+      ],
+      "relation": "writes",
+      "source": "LAB_DEMO.OPS.ACTIVE_LOAD",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.MART.SUMMARY",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-12-08T09:05:00Z",
+      "last_seen": "2026-12-08T09:05:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q2"
+      ],
+      "relation": "reads",
+      "source": "LAB_DEMO.OPS.ACTIVE_LOAD",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.OPS.HELPER_NESTED",
+      "target_domain": "Procedure"
+    },
+    {
+      "first_seen": "2026-12-08T10:00:00Z",
+      "last_seen": "2026-12-08T10:00:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q3"
+      ],
+      "relation": "reads",
+      "source": "query:q3",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.MART.SUMMARY",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-12-08T11:00:00Z",
+      "last_seen": "2026-12-08T11:00:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q4"
+      ],
+      "relation": "writes",
+      "source": "LAB_DEMO.OPS.DEAD_OUTPUT",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.MART.UNREAD",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-12-08T12:00:00Z",
+      "last_seen": "2026-12-08T12:00:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q5"
+      ],
+      "relation": "reads",
+      "source": "LAB_DEMO.OPS.READ_ONLY",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.RAW.ORDERS",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-12-08T13:00:00Z",
+      "last_seen": "2026-12-08T13:00:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q6"
+      ],
+      "relation": "writes",
+      "source": "LAB_DEMO.OPS.OVERLOADED",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.MART.OVERLOAD_OUT",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-12-08T14:00:00Z",
+      "last_seen": "2026-12-08T14:00:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q7"
+      ],
+      "relation": "writes",
+      "source": "LAB_DEMO.OPS.GHOST_NOT_IN_INVENTORY",
+      "source_domain": "Procedure",
+      "target": "LAB_DEMO.MART.GHOST_OUT",
+      "target_domain": "Table"
+    },
+    {
+      "first_seen": "2026-12-08T15:00:00Z",
+      "last_seen": "2026-12-08T15:00:00Z",
+      "query_count": 1,
+      "query_ids": [
+        "q8"
+      ],
+      "relation": "reads",
+      "source": "query:q8",
+      "source_domain": "Query",
+      "target": "LAB_DEMO.OPS.SAME_NAME",
+      "target_domain": "Table"
+    }
+  ],
+  "meta": {
+    "ddl_operations": [
+      {
+        "object": "LAB_DEMO.OPS.DROPPED_PROC",
+        "object_domain": "Procedure",
+        "operation": "DROP",
+        "query_id": "q9"
+      }
+    ],
+    "edges": 9,
+    "fixture_window": {
+      "end": "2026-12-14T00:00:00Z",
+      "start": "2026-12-07T00:00:00Z"
+    },
+    "mode": "fixture",
+    "note": "Synthetic LAB_DEMO.* edges in W1 format: actor, nested, dead-output, read-only, overloaded-name, same-name table, dropped and orphan cases."
+  }
+}

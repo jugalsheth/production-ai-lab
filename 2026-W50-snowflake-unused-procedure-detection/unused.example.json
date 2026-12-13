@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "claim": "absence of observed execution evidence in supplied edges; never proof that deletion is safe",
+    "edges": 9,
+    "inventory_procedure_entries": 10,
+    "inventory_procedure_names": 9,
+    "window": {
+      "end": "2026-12-14T00:00:00Z",
+      "start": "2026-12-07T00:00:00Z"
+    }
+  },
+  "observed_not_in_inventory": [
+    {
+      "actor_edge_count": 1,
+      "argument_signatures": [],
+      "deletion_verdict": "not_proven",
+      "first_seen": "2026-12-08T14:00:00Z",
+      "inventory_entries": 0,
+      "last_seen": "2026-12-08T14:00:00Z",
+      "nested_edge_count": 0,
+      "procedure": "LAB_DEMO.OPS.GHOST_NOT_IN_INVENTORY",
+      "query_ids": [
+        "q7"
+      ],
+      "reads": [],
+      "reasons": [
+        "observed in supplied edges but absent from inventory"
+      ],
+      "status": "observed_not_in_inventory",
+      "unconsumed_outputs": [
+        [
+          "LAB_DEMO.MART.GHOST_OUT",
+          "Table"
+        ]
+      ],
+      "writes": [
+        [
+          "LAB_DEMO.MART.GHOST_OUT",
+          "Table"
+        ]
+      ]
+    }
+  ],
+  "procedures": [
+    {
+      "actor_edge_count": 3,
+      "argument_signatures": [],
+      "deletion_verdict": "not_proven",
+      "first_seen": "2026-12-08T09:00:00Z",
+      "inventory_entries": 1,
+      "last_seen": "2026-12-08T09:05:00Z",
+      "nested_edge_count": 0,
+      "procedure": "LAB_DEMO.OPS.ACTIVE_LOAD",
+      "query_ids": [
+        "q1",
+        "q2"
+      ],
+      "reads": [
+        [
+          "LAB_DEMO.OPS.HELPER_NESTED",
+          "Procedure"
+        ],
+        [
+          "LAB_DEMO.RAW.ORDERS",
+          "Table"
+        ]
+      ],
+      "reasons": [
+        "procedure is the actor on supplied read/write edges"
+      ],
+      "status": "observed",
+      "unconsumed_outputs": [],
+      "writes": [
+        [
+          "LAB_DEMO.MART.SUMMARY",
+          "Table"
+        ]
+      ]
+    },
+    {
+      "actor_edge_count": 1,
+      "argument_signatures": [],
+      "deletion_verdict": "not_proven",
+      "first_seen": "2026-12-08T11:00:00Z",
+      "inventory_entries": 1,
+      "last_seen": "2026-12-08T11:00:00Z",
+      "nested_edge_count": 0,
+      "procedure": "LAB_DEMO.OPS.DEAD_OUTPUT",
+      "query_ids": [
+        "q4"
+      ],
+      "reads": [],
+      "reasons": [
+        "procedure is the actor on supplied read/write edges"
+      ],
+      "status": "observed",
+      "unconsumed_outputs": [
+        [
+          "LAB_DEMO.MART.UNREAD",
+          "Table"
+        ]
+      ],
+      "writes": [
+        [
+          "LAB_DEMO.MART.UNREAD",
+          "Table"
+        ]
+      ]
+    },
+    {
+      "actor_edge_count": 0,
+      "argument_signatures": [],
+      "deletion_verdict": "not_proven",
+      "first_seen": null,
+      "inventory_entries": 1,
+      "last_seen": null,
+      "nested_edge_count": 0,
+      "procedure": "LAB_DEMO.OPS.DROPPED_PROC",
+      "query_ids": [],
+      "reads": [],
+      "reasons": [
+        "W1 meta records a DROP for this procedure"
+      ],
+      "status": "dropped_in_window",
+      "unconsumed_outputs": [],
+      "writes": []
+    },
+    {
+      "actor_edge_count": 0,
+      "argument_signatures": [],
+      "deletion_verdict": "not_proven",
+      "first_seen": "2026-12-08T09:05:00Z",
+      "inventory_entries": 1,
+      "last_seen": "2026-12-08T09:05:00Z",
+      "nested_edge_count": 1,
+      "procedure": "LAB_DEMO.OPS.HELPER_NESTED",
+      "query_ids": [
+        "q2"
+      ],
+      "reads": [],
+      "reasons": [
+        "procedure appears as a nested procedure target"
+      ],
+      "status": "observed",
+      "unconsumed_outputs": [],
+      "writes": []
+    },
+    {
+      "actor_edge_count": 0,
+      "argument_signatures": [],
+      "deletion_verdict": "not_proven",
+      "first_seen": null,
+      "inventory_entries": 1,
+      "last_seen": null,
+      "nested_edge_count": 0,
+      "procedure": "LAB_DEMO.OPS.OLD_UNUSED",
+      "query_ids": [],
+      "reads": [],
+      "reasons": [
+        "in inventory, with no actor or nested-procedure evidence in the supplied edges"
+      ],
+      "status": "candidate_no_observed_execution",
+      "unconsumed_outputs": [],
+      "writes": []
+    },
+    {
+      "actor_edge_count": 1,
+      "argument_signatures": [
+        "()",
+        "(NUMBER)"
+      ],
+      "deletion_verdict": "not_proven",
+      "first_seen": "2026-12-08T13:00:00Z",
+      "inventory_entries": 2,
+      "last_seen": "2026-12-08T13:00:00Z",
+      "nested_edge_count": 0,
+      "procedure": "LAB_DEMO.OPS.OVERLOADED",
+      "query_ids": [
+        "q6"
+      ],
+      "reads": [],
+      "reasons": [
+        "inventory has multiple entries for this name; W1 edges do not identify an argument signature"
+      ],
+      "status": "ambiguous_name",
+      "unconsumed_outputs": [
+        [
+          "LAB_DEMO.MART.OVERLOAD_OUT",
+          "Table"
+        ]
+      ],
+      "writes": [
+        [
+          "LAB_DEMO.MART.OVERLOAD_OUT",
+          "Table"
+        ]
+      ]
+    },
+    {
+      "actor_edge_count": 0,
+      "argument_signatures": [],
+      "deletion_verdict": "not_proven",
+      "first_seen": null,
+      "inventory_entries": 1,
+      "last_seen": null,
+      "nested_edge_count": 0,
+      "procedure": "LAB_DEMO.OPS.QUIET_PROC",
+      "query_ids": [],
+      "reads": [],
+      "reasons": [
+        "in inventory, with no actor or nested-procedure evidence in the supplied edges"
+      ],
+      "status": "candidate_no_observed_execution",
+      "unconsumed_outputs": [],
+      "writes": []
+    },
+    {
+      "actor_edge_count": 1,
+      "argument_signatures": [],
+      "deletion_verdict": "not_proven",
+      "first_seen": "2026-12-08T12:00:00Z",
+      "inventory_entries": 1,
+      "last_seen": "2026-12-08T12:00:00Z",
+      "nested_edge_count": 0,
+      "procedure": "LAB_DEMO.OPS.READ_ONLY",
+      "query_ids": [
+        "q5"
+      ],
+      "reads": [
+        [
+          "LAB_DEMO.RAW.ORDERS",
+          "Table"
+        ]
+      ],
+      "reasons": [
+        "procedure is the actor on supplied read/write edges"
+      ],
+      "status": "observed",
+      "unconsumed_outputs": [],
+      "writes": []
+    },
+    {
+      "actor_edge_count": 0,
+      "argument_signatures": [],
+      "deletion_verdict": "not_proven",
+      "first_seen": null,
+      "inventory_entries": 1,
+      "last_seen": null,
+      "nested_edge_count": 0,
+      "procedure": "LAB_DEMO.OPS.SAME_NAME",
+      "query_ids": [],
+      "reads": [],
+      "reasons": [
+        "in inventory, with no actor or nested-procedure evidence in the supplied edges"
+      ],
+      "status": "candidate_no_observed_execution",
+      "unconsumed_outputs": [],
+      "writes": []
+    }
+  ],
+  "summary": {
+    "ambiguous_names": 1,
+    "candidates": 3,
+    "dropped_in_window": 1,
+    "observed": 4,
+    "observed_not_in_inventory": 1
+  }
+}

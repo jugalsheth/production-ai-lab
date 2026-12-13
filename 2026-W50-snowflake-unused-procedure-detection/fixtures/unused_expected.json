@@ -1,0 +1,32 @@
+{
+  "orphans": [
+    "LAB_DEMO.OPS.GHOST_NOT_IN_INVENTORY"
+  ],
+  "statuses": {
+    "LAB_DEMO.OPS.ACTIVE_LOAD": "observed",
+    "LAB_DEMO.OPS.DEAD_OUTPUT": "observed",
+    "LAB_DEMO.OPS.DROPPED_PROC": "dropped_in_window",
+    "LAB_DEMO.OPS.HELPER_NESTED": "observed",
+    "LAB_DEMO.OPS.OLD_UNUSED": "candidate_no_observed_execution",
+    "LAB_DEMO.OPS.OVERLOADED": "ambiguous_name",
+    "LAB_DEMO.OPS.QUIET_PROC": "candidate_no_observed_execution",
+    "LAB_DEMO.OPS.READ_ONLY": "observed",
+    "LAB_DEMO.OPS.SAME_NAME": "candidate_no_observed_execution"
+  },
+  "summary": {
+    "ambiguous_names": 1,
+    "candidates": 3,
+    "dropped_in_window": 1,
+    "observed": 4,
+    "observed_not_in_inventory": 1
+  },
+  "unconsumed_outputs": {
+    "LAB_DEMO.OPS.ACTIVE_LOAD": [],
+    "LAB_DEMO.OPS.DEAD_OUTPUT": [
+      [
+        "LAB_DEMO.MART.UNREAD",
+        "Table"
+      ]
+    ]
+  }
+}

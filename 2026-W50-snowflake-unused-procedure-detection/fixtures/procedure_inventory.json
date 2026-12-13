@@ -1,0 +1,50 @@
+{
+  "inventory": [
+    {
+      "objectDomain": "Procedure",
+      "objectName": "LAB_DEMO.OPS.ACTIVE_LOAD"
+    },
+    {
+      "objectDomain": "Procedure",
+      "objectName": "LAB_DEMO.OPS.HELPER_NESTED"
+    },
+    {
+      "objectDomain": "Procedure",
+      "objectName": "LAB_DEMO.OPS.DEAD_OUTPUT"
+    },
+    {
+      "objectDomain": "Procedure",
+      "objectName": "LAB_DEMO.OPS.READ_ONLY"
+    },
+    {
+      "objectDomain": "Procedure",
+      "objectName": "LAB_DEMO.OPS.OLD_UNUSED"
+    },
+    {
+      "objectDomain": "Procedure",
+      "objectName": "LAB_DEMO.OPS.QUIET_PROC"
+    },
+    {
+      "objectDomain": "Procedure",
+      "objectName": "LAB_DEMO.OPS.DROPPED_PROC"
+    },
+    {
+      "objectDomain": "Procedure",
+      "objectName": "LAB_DEMO.OPS.SAME_NAME"
+    },
+    {
+      "argument_signature": "()",
+      "objectDomain": "Procedure",
+      "objectName": "LAB_DEMO.OPS.OVERLOADED"
+    },
+    {
+      "argument_signature": "(NUMBER)",
+      "objectDomain": "Procedure",
+      "objectName": "LAB_DEMO.OPS.OVERLOADED"
+    },
+    {
+      "objectDomain": "Table",
+      "objectName": "LAB_DEMO.OPS.SAME_NAME"
+    }
+  ]
+}
