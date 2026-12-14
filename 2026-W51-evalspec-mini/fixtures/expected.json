@@ -1,0 +1,41 @@
+{
+  "summary": {
+    "comparable": 4,
+    "not_comparable": 6,
+    "unknown": 2
+  },
+  "verdicts": {
+    "same-regime-two-models": "comparable",
+    "scoring-mode-differs": "not_comparable",
+    "harness-and-mode-unrecorded": "unknown",
+    "prompt-hash-differs": "not_comparable",
+    "shot-count-differs": "not_comparable",
+    "parser-version-differs": "not_comparable",
+    "judge-name-only": "unknown",
+    "judge-fully-specified": "comparable",
+    "temperature-differs-only": "comparable",
+    "known-mismatch-plus-missing": "not_comparable",
+    "identical-score-same-provenance": "comparable",
+    "benchmark-version-differs": "not_comparable"
+  },
+  "mismatch_fields": {
+    "scoring-mode-differs": [
+      "scoring_mode"
+    ],
+    "prompt-hash-differs": [
+      "prompt_template_hash"
+    ],
+    "shot-count-differs": [
+      "n_shot"
+    ],
+    "parser-version-differs": [
+      "answer_parser_version"
+    ],
+    "known-mismatch-plus-missing": [
+      "n_shot"
+    ],
+    "benchmark-version-differs": [
+      "benchmark_id"
+    ]
+  }
+}

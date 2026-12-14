@@ -1,0 +1,191 @@
+{
+  "summary": {
+    "comparable": 4,
+    "not_comparable": 6,
+    "unknown": 2
+  },
+  "results": [
+    {
+      "id": "same-regime-two-models",
+      "verdict": "comparable",
+      "mismatches": [],
+      "missing": {
+        "a": [],
+        "b": []
+      },
+      "warnings": [],
+      "score_delta_b_minus_a": 3.5
+    },
+    {
+      "id": "scoring-mode-differs",
+      "verdict": "not_comparable",
+      "mismatches": [
+        {
+          "field": "scoring_mode",
+          "a": "log-likelihood",
+          "b": "generation"
+        }
+      ],
+      "missing": {
+        "a": [],
+        "b": []
+      },
+      "warnings": [],
+      "score_delta_b_minus_a": 34.0
+    },
+    {
+      "id": "harness-and-mode-unrecorded",
+      "verdict": "unknown",
+      "mismatches": [],
+      "missing": {
+        "a": [
+          "scoring_mode",
+          "harness_name",
+          "harness_version"
+        ],
+        "b": []
+      },
+      "warnings": [],
+      "score_delta_b_minus_a": 3.5
+    },
+    {
+      "id": "prompt-hash-differs",
+      "verdict": "not_comparable",
+      "mismatches": [
+        {
+          "field": "prompt_template_hash",
+          "a": "sha256:e72d061dc87aa21ade01f29a30c7d87c228a3da1580578eb5eec16275bfeb9b7",
+          "b": "sha256:8bf3b358fabb675a2c6c3784f7702f503129c59f8d4cc1667a7e8710e02f2504"
+        }
+      ],
+      "missing": {
+        "a": [],
+        "b": []
+      },
+      "warnings": [],
+      "score_delta_b_minus_a": 3.5
+    },
+    {
+      "id": "shot-count-differs",
+      "verdict": "not_comparable",
+      "mismatches": [
+        {
+          "field": "n_shot",
+          "a": 3,
+          "b": 0
+        }
+      ],
+      "missing": {
+        "a": [],
+        "b": []
+      },
+      "warnings": [],
+      "score_delta_b_minus_a": 3.5
+    },
+    {
+      "id": "parser-version-differs",
+      "verdict": "not_comparable",
+      "mismatches": [
+        {
+          "field": "answer_parser_version",
+          "a": "parser-2.0",
+          "b": "parser-1.0"
+        }
+      ],
+      "missing": {
+        "a": [],
+        "b": []
+      },
+      "warnings": [],
+      "score_delta_b_minus_a": 3.5
+    },
+    {
+      "id": "judge-name-only",
+      "verdict": "unknown",
+      "mismatches": [],
+      "missing": {
+        "a": [],
+        "b": [
+          "judge_prompt_hash",
+          "judge_score_rule"
+        ]
+      },
+      "warnings": [],
+      "score_delta_b_minus_a": 3.5
+    },
+    {
+      "id": "judge-fully-specified",
+      "verdict": "comparable",
+      "mismatches": [],
+      "missing": {
+        "a": [],
+        "b": []
+      },
+      "warnings": [],
+      "score_delta_b_minus_a": 3.5
+    },
+    {
+      "id": "temperature-differs-only",
+      "verdict": "comparable",
+      "mismatches": [],
+      "missing": {
+        "a": [],
+        "b": []
+      },
+      "warnings": [
+        "reproducibility: temperature differs (0.0 vs 0.7)",
+        "reproducibility: random_seed not recorded on both records"
+      ],
+      "score_delta_b_minus_a": 3.5
+    },
+    {
+      "id": "known-mismatch-plus-missing",
+      "verdict": "not_comparable",
+      "mismatches": [
+        {
+          "field": "n_shot",
+          "a": 3,
+          "b": 5
+        }
+      ],
+      "missing": {
+        "a": [
+          "harness_version"
+        ],
+        "b": []
+      },
+      "warnings": [],
+      "score_delta_b_minus_a": 3.5
+    },
+    {
+      "id": "identical-score-same-provenance",
+      "verdict": "comparable",
+      "mismatches": [],
+      "missing": {
+        "a": [],
+        "b": []
+      },
+      "warnings": [
+        "independence: identical score and provenance_url; this may be one measurement reported twice, not two measurements agreeing"
+      ],
+      "score_delta_b_minus_a": 0.0
+    },
+    {
+      "id": "benchmark-version-differs",
+      "verdict": "not_comparable",
+      "mismatches": [
+        {
+          "field": "benchmark_id",
+          "a": "LAB_DEMO/math-bench v1.0",
+          "b": "LAB_DEMO/math-bench v2.0"
+        }
+      ],
+      "missing": {
+        "a": [],
+        "b": []
+      },
+      "warnings": [],
+      "score_delta_b_minus_a": 3.5
+    }
+  ]
+}
