@@ -28,6 +28,7 @@ Does the AI actually work, and how would you know? Flagship: an open-source Snow
 | 2026-W49 | [ShellBench mini](2026-W49-shellbench-mini/) | A runnable mini-reproduction of ShellBench: 12 shell tasks, 3 attempts each, correctness and safety graded separately. Pass@1 8.3%, Pass@3 91.7%, Pass 3 0.0% — retries rescue 10 of 11 tasks, and one correct attempt still leaks a secret. Parity 7/7. |
 | 2026-W50 | [Snowflake unused-procedure detection](2026-W50-snowflake-unused-procedure-detection/) | Missing from one window is a candidate, not a deletion. The synthetic fixture separates 4 observed procedures, 3 candidates, 1 dropped, 1 ambiguous overloaded name, and 1 orphan. Parity 5/5. |
 | 2026-W51 | [EvalSpec mini](2026-W51-evalspec-mini/) | Two scores under one benchmark name can be comparable, not comparable, or unanswerable. An original checker on EvalSpec's field tiers (arXiv:2612.11906): 12 synthetic pairs split 4 / 6 / 2, and missing metadata never passes. Parity 6/6. |
+| 2026-W52 | [raven-audit mini](2026-W52-raven-audit-mini/) | Grading a compressed summary instead of the full agent run: a stand-in audit plants 45 labelled defects in synthetic trajectories and judges them full-text vs 128-token chunk projection. The projection keeps tool-sequence defects (18/18) and is blind to defects carried in dropped fields — arguments, results, costs (0/27) — at 14% of the tokens. Parity 6/6. |
 
 Next: Mapper W4 — audit kit + README.
 

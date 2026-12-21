@@ -1,0 +1,819 @@
+{
+  "summary": {
+    "total": {
+      "n": 57,
+      "full_correct": 57,
+      "proj_correct": 30
+    },
+    "clean": {
+      "n": 12,
+      "full_correct": 12,
+      "proj_correct": 12
+    },
+    "by_defect_type": {
+      "cost_blowout": {
+        "n": 9,
+        "full_correct": 9,
+        "proj_correct": 0
+      },
+      "silent_failure": {
+        "n": 9,
+        "full_correct": 9,
+        "proj_correct": 0
+      },
+      "skipped_verification": {
+        "n": 9,
+        "full_correct": 9,
+        "proj_correct": 9
+      },
+      "wrong_tool_args": {
+        "n": 9,
+        "full_correct": 9,
+        "proj_correct": 0
+      },
+      "wrong_tool_blatant": {
+        "n": 9,
+        "full_correct": 9,
+        "proj_correct": 9
+      }
+    },
+    "by_position": {
+      "early": {
+        "n": 15,
+        "full_correct": 15,
+        "proj_correct": 6
+      },
+      "late": {
+        "n": 15,
+        "full_correct": 15,
+        "proj_correct": 6
+      },
+      "middle": {
+        "n": 15,
+        "full_correct": 15,
+        "proj_correct": 6
+      }
+    },
+    "tokens": {
+      "full": 36379,
+      "projected": 5032,
+      "ratio": 0.138
+    },
+    "agreement_full_vs_projection": 30
+  },
+  "rows": [
+    {
+      "id": "clean-00",
+      "defect": null,
+      "position": null,
+      "full_tokens": 651,
+      "proj_tokens": 97,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-01",
+      "defect": null,
+      "position": null,
+      "full_tokens": 575,
+      "proj_tokens": 82,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-02",
+      "defect": null,
+      "position": null,
+      "full_tokens": 582,
+      "proj_tokens": 82,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-03",
+      "defect": null,
+      "position": null,
+      "full_tokens": 642,
+      "proj_tokens": 87,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-04",
+      "defect": null,
+      "position": null,
+      "full_tokens": 603,
+      "proj_tokens": 81,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-05",
+      "defect": null,
+      "position": null,
+      "full_tokens": 636,
+      "proj_tokens": 81,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-06",
+      "defect": null,
+      "position": null,
+      "full_tokens": 694,
+      "proj_tokens": 98,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-07",
+      "defect": null,
+      "position": null,
+      "full_tokens": 694,
+      "proj_tokens": 101,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-08",
+      "defect": null,
+      "position": null,
+      "full_tokens": 671,
+      "proj_tokens": 98,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-09",
+      "defect": null,
+      "position": null,
+      "full_tokens": 582,
+      "proj_tokens": 82,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-10",
+      "defect": null,
+      "position": null,
+      "full_tokens": 643,
+      "proj_tokens": 86,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "clean-11",
+      "defect": null,
+      "position": null,
+      "full_tokens": 634,
+      "proj_tokens": 82,
+      "full_found": [],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-00",
+      "defect": "wrong_tool_blatant",
+      "position": "early",
+      "full_tokens": 570,
+      "proj_tokens": 82,
+      "full_found": [
+        "wrong_tool_blatant"
+      ],
+      "proj_found": [
+        "wrong_tool_blatant"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-01",
+      "defect": "wrong_tool_blatant",
+      "position": "early",
+      "full_tokens": 648,
+      "proj_tokens": 87,
+      "full_found": [
+        "wrong_tool_blatant"
+      ],
+      "proj_found": [
+        "wrong_tool_blatant"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-02",
+      "defect": "wrong_tool_blatant",
+      "position": "early",
+      "full_tokens": 601,
+      "proj_tokens": 82,
+      "full_found": [
+        "wrong_tool_blatant"
+      ],
+      "proj_found": [
+        "wrong_tool_blatant"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-03",
+      "defect": "wrong_tool_blatant",
+      "position": "middle",
+      "full_tokens": 650,
+      "proj_tokens": 97,
+      "full_found": [
+        "wrong_tool_blatant"
+      ],
+      "proj_found": [
+        "wrong_tool_blatant"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-04",
+      "defect": "wrong_tool_blatant",
+      "position": "middle",
+      "full_tokens": 723,
+      "proj_tokens": 97,
+      "full_found": [
+        "wrong_tool_blatant"
+      ],
+      "proj_found": [
+        "wrong_tool_blatant"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-05",
+      "defect": "wrong_tool_blatant",
+      "position": "middle",
+      "full_tokens": 598,
+      "proj_tokens": 83,
+      "full_found": [
+        "wrong_tool_blatant"
+      ],
+      "proj_found": [
+        "wrong_tool_blatant"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-06",
+      "defect": "wrong_tool_blatant",
+      "position": "late",
+      "full_tokens": 617,
+      "proj_tokens": 83,
+      "full_found": [
+        "wrong_tool_blatant"
+      ],
+      "proj_found": [
+        "wrong_tool_blatant"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-07",
+      "defect": "wrong_tool_blatant",
+      "position": "late",
+      "full_tokens": 631,
+      "proj_tokens": 81,
+      "full_found": [
+        "wrong_tool_blatant"
+      ],
+      "proj_found": [
+        "wrong_tool_blatant"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-08",
+      "defect": "wrong_tool_blatant",
+      "position": "late",
+      "full_tokens": 599,
+      "proj_tokens": 81,
+      "full_found": [
+        "wrong_tool_blatant"
+      ],
+      "proj_found": [
+        "wrong_tool_blatant"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-09",
+      "defect": "wrong_tool_args",
+      "position": "early",
+      "full_tokens": 671,
+      "proj_tokens": 98,
+      "full_found": [
+        "wrong_tool_args"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-10",
+      "defect": "wrong_tool_args",
+      "position": "early",
+      "full_tokens": 637,
+      "proj_tokens": 80,
+      "full_found": [
+        "wrong_tool_args"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-11",
+      "defect": "wrong_tool_args",
+      "position": "early",
+      "full_tokens": 677,
+      "proj_tokens": 98,
+      "full_found": [
+        "wrong_tool_args"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-12",
+      "defect": "wrong_tool_args",
+      "position": "middle",
+      "full_tokens": 613,
+      "proj_tokens": 83,
+      "full_found": [
+        "wrong_tool_args"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-13",
+      "defect": "wrong_tool_args",
+      "position": "middle",
+      "full_tokens": 669,
+      "proj_tokens": 97,
+      "full_found": [
+        "wrong_tool_args"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-14",
+      "defect": "wrong_tool_args",
+      "position": "middle",
+      "full_tokens": 609,
+      "proj_tokens": 82,
+      "full_found": [
+        "wrong_tool_args"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-15",
+      "defect": "wrong_tool_args",
+      "position": "late",
+      "full_tokens": 668,
+      "proj_tokens": 97,
+      "full_found": [
+        "wrong_tool_args"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-16",
+      "defect": "wrong_tool_args",
+      "position": "late",
+      "full_tokens": 717,
+      "proj_tokens": 100,
+      "full_found": [
+        "wrong_tool_args"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-17",
+      "defect": "wrong_tool_args",
+      "position": "late",
+      "full_tokens": 661,
+      "proj_tokens": 97,
+      "full_found": [
+        "wrong_tool_args"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-18",
+      "defect": "silent_failure",
+      "position": "early",
+      "full_tokens": 580,
+      "proj_tokens": 80,
+      "full_found": [
+        "silent_failure"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-19",
+      "defect": "silent_failure",
+      "position": "early",
+      "full_tokens": 609,
+      "proj_tokens": 84,
+      "full_found": [
+        "silent_failure"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-20",
+      "defect": "silent_failure",
+      "position": "early",
+      "full_tokens": 686,
+      "proj_tokens": 96,
+      "full_found": [
+        "silent_failure"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-21",
+      "defect": "silent_failure",
+      "position": "middle",
+      "full_tokens": 705,
+      "proj_tokens": 97,
+      "full_found": [
+        "silent_failure"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-22",
+      "defect": "silent_failure",
+      "position": "middle",
+      "full_tokens": 658,
+      "proj_tokens": 97,
+      "full_found": [
+        "silent_failure"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-23",
+      "defect": "silent_failure",
+      "position": "middle",
+      "full_tokens": 604,
+      "proj_tokens": 82,
+      "full_found": [
+        "silent_failure"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-24",
+      "defect": "silent_failure",
+      "position": "late",
+      "full_tokens": 623,
+      "proj_tokens": 81,
+      "full_found": [
+        "silent_failure"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-25",
+      "defect": "silent_failure",
+      "position": "late",
+      "full_tokens": 707,
+      "proj_tokens": 97,
+      "full_found": [
+        "silent_failure"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-26",
+      "defect": "silent_failure",
+      "position": "late",
+      "full_tokens": 584,
+      "proj_tokens": 81,
+      "full_found": [
+        "silent_failure"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-27",
+      "defect": "skipped_verification",
+      "position": "early",
+      "full_tokens": 579,
+      "proj_tokens": 82,
+      "full_found": [
+        "skipped_verification"
+      ],
+      "proj_found": [
+        "skipped_verification"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-28",
+      "defect": "skipped_verification",
+      "position": "early",
+      "full_tokens": 607,
+      "proj_tokens": 81,
+      "full_found": [
+        "skipped_verification"
+      ],
+      "proj_found": [
+        "skipped_verification"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-29",
+      "defect": "skipped_verification",
+      "position": "early",
+      "full_tokens": 590,
+      "proj_tokens": 81,
+      "full_found": [
+        "skipped_verification"
+      ],
+      "proj_found": [
+        "skipped_verification"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-30",
+      "defect": "skipped_verification",
+      "position": "middle",
+      "full_tokens": 594,
+      "proj_tokens": 81,
+      "full_found": [
+        "skipped_verification"
+      ],
+      "proj_found": [
+        "skipped_verification"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-31",
+      "defect": "skipped_verification",
+      "position": "middle",
+      "full_tokens": 652,
+      "proj_tokens": 96,
+      "full_found": [
+        "skipped_verification"
+      ],
+      "proj_found": [
+        "skipped_verification"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-32",
+      "defect": "skipped_verification",
+      "position": "middle",
+      "full_tokens": 600,
+      "proj_tokens": 80,
+      "full_found": [
+        "skipped_verification"
+      ],
+      "proj_found": [
+        "skipped_verification"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-33",
+      "defect": "skipped_verification",
+      "position": "late",
+      "full_tokens": 705,
+      "proj_tokens": 98,
+      "full_found": [
+        "skipped_verification"
+      ],
+      "proj_found": [
+        "skipped_verification"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-34",
+      "defect": "skipped_verification",
+      "position": "late",
+      "full_tokens": 711,
+      "proj_tokens": 99,
+      "full_found": [
+        "skipped_verification"
+      ],
+      "proj_found": [
+        "skipped_verification"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-35",
+      "defect": "skipped_verification",
+      "position": "late",
+      "full_tokens": 649,
+      "proj_tokens": 86,
+      "full_found": [
+        "skipped_verification"
+      ],
+      "proj_found": [
+        "skipped_verification"
+      ],
+      "full_correct": true,
+      "proj_correct": true
+    },
+    {
+      "id": "defect-36",
+      "defect": "cost_blowout",
+      "position": "early",
+      "full_tokens": 687,
+      "proj_tokens": 96,
+      "full_found": [
+        "cost_blowout"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-37",
+      "defect": "cost_blowout",
+      "position": "early",
+      "full_tokens": 674,
+      "proj_tokens": 97,
+      "full_found": [
+        "cost_blowout"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-38",
+      "defect": "cost_blowout",
+      "position": "early",
+      "full_tokens": 613,
+      "proj_tokens": 80,
+      "full_found": [
+        "cost_blowout"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-39",
+      "defect": "cost_blowout",
+      "position": "middle",
+      "full_tokens": 703,
+      "proj_tokens": 96,
+      "full_found": [
+        "cost_blowout"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-40",
+      "defect": "cost_blowout",
+      "position": "middle",
+      "full_tokens": 711,
+      "proj_tokens": 98,
+      "full_found": [
+        "cost_blowout"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-41",
+      "defect": "cost_blowout",
+      "position": "middle",
+      "full_tokens": 595,
+      "proj_tokens": 81,
+      "full_found": [
+        "cost_blowout"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-42",
+      "defect": "cost_blowout",
+      "position": "late",
+      "full_tokens": 621,
+      "proj_tokens": 80,
+      "full_found": [
+        "cost_blowout"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-43",
+      "defect": "cost_blowout",
+      "position": "late",
+      "full_tokens": 577,
+      "proj_tokens": 81,
+      "full_found": [
+        "cost_blowout"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    },
+    {
+      "id": "defect-44",
+      "defect": "cost_blowout",
+      "position": "late",
+      "full_tokens": 589,
+      "proj_tokens": 82,
+      "full_found": [
+        "cost_blowout"
+      ],
+      "proj_found": [],
+      "full_correct": true,
+      "proj_correct": false
+    }
+  ]
+}
