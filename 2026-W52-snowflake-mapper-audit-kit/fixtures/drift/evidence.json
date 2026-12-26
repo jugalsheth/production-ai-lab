@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "extracted_at": "2026-12-25T00:00:00Z",
+    "source": "SYNTHETIC_ACCESS_HISTORY",
+    "window_days": 90
+  },
+  "objects": {
+    "SYNTH_DB.RAW.EVENTS_A": {"domain": "Table", "last_used": "2026-12-24T12:00:00Z", "call_count": 120},
+    "SYNTH_DB.RAW.USERS_B": {"domain": "Table", "last_used": "2026-12-24T06:00:00Z", "call_count": 85},
+    "SYNTH_DB.STG.EVENTS_CLEAN": {"domain": "Table", "last_used": "2026-12-24T18:00:00Z", "call_count": 64},
+    "SYNTH_DB.STG.USERS_CLEAN": {"domain": "Table", "last_used": "2026-09-01T00:00:00Z", "call_count": 12},
+    "SYNTH_DB.MART.DAILY_METRICS": {"domain": "Table", "last_used": "2026-12-24T22:00:00Z", "call_count": 310},
+    "SYNTH_DB.MART.EXEC_SUMMARY_V": {"domain": "View", "last_used": "2026-12-24T23:00:00Z", "call_count": 42},
+    "SYNTH_DB.RAW.DRIFT_ORPHAN": {"domain": "Table", "last_used": "2026-12-23T00:00:00Z", "call_count": 11}
+  }
+}
