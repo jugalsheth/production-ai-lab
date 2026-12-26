@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "extracted_at": "2026-12-25T00:00:00Z",
+    "source": "SYNTHETIC_ACCESS_HISTORY",
+    "window_days": 90
+  },
+  "objects": {
+    "SYNTH_DB.RAW.OLD_BACKFILL": {"domain": "Table", "last_used": "2026-08-01T00:00:00Z", "call_count": 3},
+    "SYNTH_DB.STG.BACKFILL_CLEAN": {"domain": "Table", "last_used": "2026-12-20T00:00:00Z", "call_count": 25},
+    "SYNTH_DB.MART.BACKFILL_REPORT": {"domain": "View", "last_used": "2026-12-24T00:00:00Z", "call_count": 18},
+    "SYNTH_DB.MART.CORRUPT_METRIC": {"domain": "Table", "last_used": null, "call_count": 12},
+    "SYNTH_DB.RAW.ORPHAN_SCRATCH": {"domain": "Table", "last_used": "2026-12-22T00:00:00Z", "call_count": 14},
+    "SYNTH_DB.MART.CYCLE_A": {"domain": "Table", "last_used": "2026-12-21T00:00:00Z", "call_count": 30},
+    "SYNTH_DB.MART.CYCLE_B": {"domain": "Table", "last_used": "2026-12-21T00:00:00Z", "call_count": 30},
+    "SYNTH_DB.LEGACY.GHOST_EXPORT": {"domain": "Table", "last_used": "2026-12-19T00:00:00Z", "call_count": 5}
+  }
+}

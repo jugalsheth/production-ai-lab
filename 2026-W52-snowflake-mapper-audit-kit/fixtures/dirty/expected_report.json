@@ -1,0 +1,659 @@
+{
+  "checks": [
+    {
+      "counts": {
+        "errors": 1,
+        "snapshot_lag_days": 0.0,
+        "warnings": 0
+      },
+      "findings": [
+        {
+          "code": "count_without_timestamp",
+          "detail": "call_count=12 but last_used is missing",
+          "domain": "Table",
+          "object": "SYNTH_DB.MART.CORRUPT_METRIC"
+        }
+      ],
+      "id": "evidence_integrity",
+      "one_line": "FAIL: 1 integrity error(s), 0 warning(s), snapshot lag 0.0d",
+      "thresholds": {
+        "fail_at": 1,
+        "max_snapshot_lag_days": 7,
+        "warn_at": 1,
+        "warn_snapshot_lag_days": 3
+      },
+      "verdict": "FAIL",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "covered_nodes": 7,
+        "domain_ambiguities": 0,
+        "evidence_entries": 8,
+        "graph_nodes": 8,
+        "missing_evidence": 1,
+        "unmapped_evidence": 1,
+        "waived": 0
+      },
+      "findings": [
+        {
+          "domain": "Table",
+          "kind": "missing_evidence",
+          "object": "SYNTH_DB.MART.UNTRACKED_KPI",
+          "reason": "graph node has no matching usage evidence"
+        },
+        {
+          "domain": "Table",
+          "kind": "unmapped_evidence",
+          "object": "SYNTH_DB.LEGACY.GHOST_EXPORT",
+          "reason": "usage evidence entry has no matching graph node"
+        }
+      ],
+      "id": "coverage",
+      "one_line": "FAIL: 1 graph node(s) missing evidence, 1 unmapped evidence entry(ies), 0 domain ambiguity(ies)",
+      "thresholds": {
+        "domain_ambiguity_fail_at": 1,
+        "missing_evidence_fail_at": 1,
+        "missing_evidence_warn_at": 1,
+        "unmapped_evidence_fail_at": 3,
+        "unmapped_evidence_warn_at": 1
+      },
+      "verdict": "FAIL",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "never_used": 0,
+        "stale": 1,
+        "total_flagged": 1,
+        "waived": 0
+      },
+      "findings": [
+        {
+          "age_days": 146.0,
+          "call_count": 3,
+          "domain": "Table",
+          "kind": "stale",
+          "last_used": "2026-08-01T00:00:00Z",
+          "object": "SYNTH_DB.RAW.OLD_BACKFILL",
+          "threshold_days": 90
+        }
+      ],
+      "id": "staleness",
+      "one_line": "WARN: 1 stale object(s) (>90d), 0 never-used object(s)",
+      "thresholds": {
+        "fail_at": 2,
+        "stale_days": 90,
+        "warn_at": 1
+      },
+      "verdict": "WARN",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "orphans": 1,
+        "waived": 0
+      },
+      "findings": [
+        {
+          "domain": "Table",
+          "in_degree": 0,
+          "kind": "orphan",
+          "object": "SYNTH_DB.RAW.ORPHAN_SCRATCH",
+          "out_degree": 0,
+          "reason": "graph node has no incoming and no outgoing edges"
+        }
+      ],
+      "id": "orphans",
+      "one_line": "WARN: 1 orphan node(s) with 0 incoming and 0 outgoing edges",
+      "thresholds": {
+        "fail_at": 2,
+        "warn_at": 1
+      },
+      "verdict": "WARN",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "cycles": 1,
+        "dangling_edges": 1,
+        "duplicate_edges": 0,
+        "duplicate_nodes": 0,
+        "read_modify_write_pairs": 0,
+        "self_loops": 0
+      },
+      "findings": [
+        {
+          "kind": "dangling_edge",
+          "missing_endpoints": [
+            "SYNTH_DB.RAW.MISSING_UPSTREAM"
+          ],
+          "relation": "depends_on",
+          "source": "SYNTH_DB.MART.UNTRACKED_KPI",
+          "source_domain": "Table",
+          "target": "SYNTH_DB.RAW.MISSING_UPSTREAM",
+          "target_domain": "Unknown"
+        },
+        {
+          "kind": "directed_cycle",
+          "length": 2,
+          "nodes": [
+            {
+              "domain": "Table",
+              "object": "SYNTH_DB.MART.CYCLE_A"
+            },
+            {
+              "domain": "Table",
+              "object": "SYNTH_DB.MART.CYCLE_B"
+            }
+          ]
+        }
+      ],
+      "id": "structural_integrity",
+      "one_line": "FAIL: 1 dangling edge(s), 1 cycle(s), 0 self-loop(s), 0 duplicate edge(s)",
+      "thresholds": {
+        "cycle_fail_at": 1,
+        "dangling_fail_at": 1,
+        "duplicate_edge_warn_at": 1,
+        "self_loop_fail_at": 1
+      },
+      "verdict": "FAIL",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "below_floor": 3,
+        "critical_below_floor": 1,
+        "mean_confidence": 0.673,
+        "waived": 0
+      },
+      "findings": [
+        {
+          "confidence_score": 0.275,
+          "criticality": "normal",
+          "domain": "Table",
+          "downstream_count": 0,
+          "factors": {
+            "recency": 0.0,
+            "structural": 1.0,
+            "upstream_completeness": 0.5,
+            "volume": 0.0
+          },
+          "kind": "low_confidence_node",
+          "node_floor": 0.5,
+          "object": "SYNTH_DB.MART.CORRUPT_METRIC"
+        },
+        {
+          "confidence_score": 0.275,
+          "criticality": "normal",
+          "domain": "Table",
+          "downstream_count": 0,
+          "factors": {
+            "recency": 0.0,
+            "structural": 1.0,
+            "upstream_completeness": 0.5,
+            "volume": 0.0
+          },
+          "kind": "low_confidence_node",
+          "node_floor": 0.5,
+          "object": "SYNTH_DB.MART.UNTRACKED_KPI"
+        },
+        {
+          "confidence_score": 0.4417,
+          "criticality": "high",
+          "domain": "Table",
+          "downstream_count": 4,
+          "factors": {
+            "recency": 0.1889,
+            "structural": 1.0,
+            "upstream_completeness": 0.5,
+            "volume": 0.4556
+          },
+          "kind": "low_confidence_node",
+          "node_floor": 0.5,
+          "object": "SYNTH_DB.RAW.OLD_BACKFILL"
+        }
+      ],
+      "id": "lineage_confidence",
+      "one_line": "FAIL: mean confidence 0.6730, 3 node(s) below floor 0.50 (1 critical/high-blast-radius)",
+      "thresholds": {
+        "critical_low_confidence_fail_at": 1,
+        "low_confidence_warn_at": 1,
+        "mean_fail_below": 0.6,
+        "mean_warn_below": 0.75,
+        "node_floor": 0.5
+      },
+      "verdict": "FAIL",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "largest_blast_radius": 4,
+        "largest_blast_radius_node": "SYNTH_DB.RAW.OLD_BACKFILL",
+        "risk_amplified_nodes": 1,
+        "waived": 0
+      },
+      "findings": [
+        {
+          "confidence_score": 0.4417,
+          "domain": "Table",
+          "downstream_count": 4,
+          "downstream_objects": [
+            {
+              "domain": "Table",
+              "hops": 1,
+              "object": "SYNTH_DB.STG.BACKFILL_CLEAN"
+            },
+            {
+              "domain": "View",
+              "hops": 2,
+              "object": "SYNTH_DB.MART.BACKFILL_REPORT"
+            },
+            {
+              "domain": "Table",
+              "hops": 2,
+              "object": "SYNTH_DB.MART.CORRUPT_METRIC"
+            },
+            {
+              "domain": "Table",
+              "hops": 2,
+              "object": "SYNTH_DB.MART.UNTRACKED_KPI"
+            }
+          ],
+          "kind": "risk_amplified_node",
+          "object": "SYNTH_DB.RAW.OLD_BACKFILL",
+          "risk_reasons": [
+            "stale",
+            "low_confidence(0.4417)"
+          ]
+        }
+      ],
+      "id": "blast_radius_risk",
+      "one_line": "FAIL: 1 high-blast-radius node(s) (downstream>=2) carrying staleness/coverage/confidence risk",
+      "thresholds": {
+        "fail_at": 1,
+        "high_blast_radius_min": 2,
+        "warn_at": 1
+      },
+      "verdict": "FAIL",
+      "waived_findings": []
+    },
+    {
+      "active_waivers": [],
+      "counts": {
+        "active_waivers": 0,
+        "expired_waivers": 0,
+        "total_waivers": 0
+      },
+      "findings": [],
+      "id": "waiver_hygiene",
+      "one_line": "PASS: 0 active waiver(s), 0 expired waiver(s)",
+      "thresholds": {
+        "expired_fail_at": 1,
+        "expired_warn_at": 1
+      },
+      "verdict": "PASS",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "added_edges": 0,
+        "added_nodes": 0,
+        "churn_ratio": null,
+        "regressions": 0,
+        "removed_edges": 0,
+        "removed_nodes": 0
+      },
+      "findings": [],
+      "id": "graph_drift",
+      "one_line": "SKIP: no --baseline graph or prior audit report supplied",
+      "thresholds": {
+        "churn_ratio_fail_at": 0.5,
+        "churn_ratio_warn_at": 0.25,
+        "regression_fail_at": 1,
+        "regression_warn_at": 1
+      },
+      "verdict": "SKIP",
+      "waived_findings": []
+    }
+  ],
+  "drift": null,
+  "graph_snapshot": {
+    "edges": [
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.MART.BACKFILL_REPORT",
+        "source_domain": "View",
+        "target": "SYNTH_DB.STG.BACKFILL_CLEAN",
+        "target_domain": "Table"
+      },
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.MART.CORRUPT_METRIC",
+        "source_domain": "Table",
+        "target": "SYNTH_DB.STG.BACKFILL_CLEAN",
+        "target_domain": "Table"
+      },
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.MART.CYCLE_A",
+        "source_domain": "Table",
+        "target": "SYNTH_DB.MART.CYCLE_B",
+        "target_domain": "Table"
+      },
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.MART.CYCLE_B",
+        "source_domain": "Table",
+        "target": "SYNTH_DB.MART.CYCLE_A",
+        "target_domain": "Table"
+      },
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.MART.UNTRACKED_KPI",
+        "source_domain": "Table",
+        "target": "SYNTH_DB.RAW.MISSING_UPSTREAM",
+        "target_domain": "Unknown"
+      },
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.MART.UNTRACKED_KPI",
+        "source_domain": "Table",
+        "target": "SYNTH_DB.STG.BACKFILL_CLEAN",
+        "target_domain": "Table"
+      },
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.STG.BACKFILL_CLEAN",
+        "source_domain": "Table",
+        "target": "SYNTH_DB.RAW.OLD_BACKFILL",
+        "target_domain": "Table"
+      }
+    ],
+    "nodes": [
+      {
+        "criticality": "high",
+        "domain": "View",
+        "name": "SYNTH_DB.MART.BACKFILL_REPORT"
+      },
+      {
+        "criticality": "normal",
+        "domain": "Table",
+        "name": "SYNTH_DB.MART.CORRUPT_METRIC"
+      },
+      {
+        "criticality": "normal",
+        "domain": "Table",
+        "name": "SYNTH_DB.MART.CYCLE_A"
+      },
+      {
+        "criticality": "normal",
+        "domain": "Table",
+        "name": "SYNTH_DB.MART.CYCLE_B"
+      },
+      {
+        "criticality": "normal",
+        "domain": "Table",
+        "name": "SYNTH_DB.MART.UNTRACKED_KPI"
+      },
+      {
+        "criticality": "high",
+        "domain": "Table",
+        "name": "SYNTH_DB.RAW.OLD_BACKFILL"
+      },
+      {
+        "criticality": "normal",
+        "domain": "Table",
+        "name": "SYNTH_DB.RAW.ORPHAN_SCRATCH"
+      },
+      {
+        "criticality": "normal",
+        "domain": "Table",
+        "name": "SYNTH_DB.STG.BACKFILL_CLEAN"
+      }
+    ]
+  },
+  "impact_simulation": [],
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "json-sort-keys-compact-utf8",
+    "report_sha256": "60c9463fe92a40c0856991c7e627ea10ee5ae8a944355439427e1b491ce69771",
+    "signed": false
+  },
+  "node_scores": [
+    {
+      "age_days": 1.0,
+      "call_count": 18,
+      "confidence_score": 0.8728,
+      "criticality": "high",
+      "domain": "View",
+      "downstream_count": 0,
+      "factors": {
+        "recency": 0.9944,
+        "structural": 1.0,
+        "upstream_completeness": 0.5,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.MART.BACKFILL_REPORT",
+      "upstream_count": 2
+    },
+    {
+      "age_days": null,
+      "call_count": 12,
+      "confidence_score": 0.275,
+      "criticality": "normal",
+      "domain": "Table",
+      "downstream_count": 0,
+      "factors": {
+        "recency": 0.0,
+        "structural": 1.0,
+        "upstream_completeness": 0.5,
+        "volume": 0.0
+      },
+      "object": "SYNTH_DB.MART.CORRUPT_METRIC",
+      "upstream_count": 2
+    },
+    {
+      "age_days": 4.0,
+      "call_count": 30,
+      "confidence_score": 0.9161,
+      "criticality": "normal",
+      "domain": "Table",
+      "downstream_count": 1,
+      "factors": {
+        "recency": 0.9778,
+        "structural": 0.5,
+        "upstream_completeness": 1.0,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.MART.CYCLE_A",
+      "upstream_count": 1
+    },
+    {
+      "age_days": 4.0,
+      "call_count": 30,
+      "confidence_score": 0.9161,
+      "criticality": "normal",
+      "domain": "Table",
+      "downstream_count": 1,
+      "factors": {
+        "recency": 0.9778,
+        "structural": 0.5,
+        "upstream_completeness": 1.0,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.MART.CYCLE_B",
+      "upstream_count": 1
+    },
+    {
+      "age_days": null,
+      "call_count": null,
+      "confidence_score": 0.275,
+      "criticality": "normal",
+      "domain": "Table",
+      "downstream_count": 0,
+      "factors": {
+        "recency": 0.0,
+        "structural": 1.0,
+        "upstream_completeness": 0.5,
+        "volume": 0.0
+      },
+      "object": "SYNTH_DB.MART.UNTRACKED_KPI",
+      "upstream_count": 2
+    },
+    {
+      "age_days": 146.0,
+      "call_count": 3,
+      "confidence_score": 0.4417,
+      "criticality": "high",
+      "domain": "Table",
+      "downstream_count": 4,
+      "factors": {
+        "recency": 0.1889,
+        "structural": 1.0,
+        "upstream_completeness": 0.5,
+        "volume": 0.4556
+      },
+      "object": "SYNTH_DB.RAW.OLD_BACKFILL",
+      "upstream_count": 0
+    },
+    {
+      "age_days": 3.0,
+      "call_count": 14,
+      "confidence_score": 0.9483,
+      "criticality": "normal",
+      "domain": "Table",
+      "downstream_count": 0,
+      "factors": {
+        "recency": 0.9833,
+        "structural": 0.7,
+        "upstream_completeness": 1.0,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.RAW.ORPHAN_SCRATCH",
+      "upstream_count": 0
+    },
+    {
+      "age_days": 5.0,
+      "call_count": 25,
+      "confidence_score": 0.7389,
+      "criticality": "normal",
+      "domain": "Table",
+      "downstream_count": 3,
+      "factors": {
+        "recency": 0.9722,
+        "structural": 1.0,
+        "upstream_completeness": 0.0,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.STG.BACKFILL_CLEAN",
+      "upstream_count": 1
+    }
+  ],
+  "overall": {
+    "check_verdict_counts": {
+      "FAIL": 5,
+      "PASS": 1,
+      "SKIP": 1,
+      "WARN": 2
+    },
+    "exit_code": 1,
+    "non_deletion_claim": "Audit verdicts reflect only supplied graph and telemetry snapshots. Absence of evidence or staleness is an investigation signal, never proof that an object is safe to drop (deletion_verdict: not_proven).",
+    "summary_counts": {
+      "active_waivers": 0,
+      "cycles": 1,
+      "dangling_edges": 1,
+      "domain_ambiguities": 0,
+      "evidence_entries": 8,
+      "evidence_integrity_errors": 1,
+      "expired_waivers": 0,
+      "graph_edges": 7,
+      "graph_nodes": 8,
+      "mean_confidence": 0.673,
+      "missing_evidence": 1,
+      "orphan_nodes": 1,
+      "risk_amplified_nodes": 1,
+      "stale_objects": 1,
+      "unmapped_evidence": 1
+    },
+    "verdict": "FAIL"
+  },
+  "provenance": {
+    "as_of": "2026-12-25T00:00:00Z",
+    "clock_source": "evidence_extracted_at",
+    "evidence_meta": {
+      "extracted_at": "2026-12-25T00:00:00Z",
+      "source": "SYNTHETIC_ACCESS_HISTORY",
+      "window_days": 90
+    },
+    "graph_meta": {
+      "description": "Synthetic dirty warehouse dependency graph exercising coverage, staleness, orphan, cycle, dangling edge, confidence, and blast-radius checks",
+      "generated_by": "synthetic-fixture"
+    },
+    "inputs": {
+      "evidence_sha256": "3cad73ef95b88f8fe584f945430c4cba2fa55badcdf5b05d5347e53f91bebe6f",
+      "graph_sha256": "df31c7f60e4ccccacd29dfd04860f3327916507559efafbd1c79754a0423a635"
+    },
+    "policy_id": "default-v1",
+    "policy_pack": "default",
+    "policy_sha256": "fee4a33e902fbb6c6434c8a476f45d64a27ab2f5adec242f010623d6497995db",
+    "resolved_policy": {
+      "high_blast_radius_min": 2,
+      "max_snapshot_lag_days": 7,
+      "policy_id": "default-v1",
+      "stale_days": 90,
+      "thresholds": {
+        "blast_radius_risk": {
+          "fail_at": 1,
+          "warn_at": 1
+        },
+        "coverage": {
+          "domain_ambiguity_fail_at": 1,
+          "missing_evidence_fail_at": 1,
+          "missing_evidence_warn_at": 1,
+          "unmapped_evidence_fail_at": 3,
+          "unmapped_evidence_warn_at": 1
+        },
+        "evidence_integrity": {
+          "fail_at": 1,
+          "warn_at": 1
+        },
+        "graph_drift": {
+          "churn_ratio_fail_at": 0.5,
+          "churn_ratio_warn_at": 0.25,
+          "regression_fail_at": 1,
+          "regression_warn_at": 1
+        },
+        "lineage_confidence": {
+          "critical_low_confidence_fail_at": 1,
+          "low_confidence_warn_at": 1,
+          "mean_fail_below": 0.6,
+          "mean_warn_below": 0.75,
+          "node_floor": 0.5
+        },
+        "orphans": {
+          "fail_at": 2,
+          "warn_at": 1
+        },
+        "staleness": {
+          "fail_at": 2,
+          "warn_at": 1
+        },
+        "structural_integrity": {
+          "cycle_fail_at": 1,
+          "dangling_fail_at": 1,
+          "duplicate_edge_warn_at": 1,
+          "self_loop_fail_at": 1
+        },
+        "waiver_hygiene": {
+          "expired_fail_at": 1,
+          "expired_warn_at": 1
+        }
+      },
+      "waivers": [],
+      "warn_snapshot_lag_days": 3
+    }
+  },
+  "schema_version": "mapper-w4-audit/1.0",
+  "tool_version": "1.0.0"
+}

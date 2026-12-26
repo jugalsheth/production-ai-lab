@@ -1,0 +1,20 @@
+{
+  "base_pack": "default",
+  "policy_id": "dirty-waiver-demo-v1",
+  "waivers": [
+    {
+      "node": "SYNTH_DB.RAW.ORPHAN_SCRATCH",
+      "check": "orphans",
+      "owner": "platform-data-ops",
+      "reason": "Temporary sandbox table under migration until Q1 2027",
+      "expires_at": "2027-02-01T00:00:00Z"
+    },
+    {
+      "node": "SYNTH_DB.RAW.OLD_BACKFILL",
+      "check": "staleness",
+      "owner": "legacy-etl-team",
+      "reason": "Quarterly backfill waiver that was never renewed",
+      "expires_at": "2026-11-01T00:00:00Z"
+    }
+  ]
+}

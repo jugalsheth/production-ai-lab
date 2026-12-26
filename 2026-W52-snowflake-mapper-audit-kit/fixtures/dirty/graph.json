@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "description": "Synthetic dirty warehouse dependency graph exercising coverage, staleness, orphan, cycle, dangling edge, confidence, and blast-radius checks",
+    "generated_by": "synthetic-fixture"
+  },
+  "nodes": [
+    {"name": "SYNTH_DB.RAW.OLD_BACKFILL", "domain": "Table", "criticality": "high"},
+    {"name": "SYNTH_DB.STG.BACKFILL_CLEAN", "domain": "Table", "criticality": "normal"},
+    {"name": "SYNTH_DB.MART.BACKFILL_REPORT", "domain": "View", "criticality": "high"},
+    {"name": "SYNTH_DB.MART.UNTRACKED_KPI", "domain": "Table", "criticality": "normal"},
+    {"name": "SYNTH_DB.MART.CORRUPT_METRIC", "domain": "Table", "criticality": "normal"},
+    {"name": "SYNTH_DB.RAW.ORPHAN_SCRATCH", "domain": "Table", "criticality": "normal"},
+    {"name": "SYNTH_DB.MART.CYCLE_A", "domain": "Table", "criticality": "normal"},
+    {"name": "SYNTH_DB.MART.CYCLE_B", "domain": "Table", "criticality": "normal"}
+  ],
+  "edges": [
+    {"source": "SYNTH_DB.STG.BACKFILL_CLEAN", "target": "SYNTH_DB.RAW.OLD_BACKFILL", "relation": "depends_on"},
+    {"source": "SYNTH_DB.MART.BACKFILL_REPORT", "target": "SYNTH_DB.STG.BACKFILL_CLEAN", "relation": "depends_on"},
+    {"source": "SYNTH_DB.MART.CORRUPT_METRIC", "target": "SYNTH_DB.STG.BACKFILL_CLEAN", "relation": "depends_on"},
+    {"source": "SYNTH_DB.MART.CYCLE_A", "target": "SYNTH_DB.MART.CYCLE_B", "relation": "depends_on"},
+    {"source": "SYNTH_DB.MART.CYCLE_B", "target": "SYNTH_DB.MART.CYCLE_A", "relation": "depends_on"},
+    {"source": "SYNTH_DB.MART.UNTRACKED_KPI", "target": "SYNTH_DB.STG.BACKFILL_CLEAN", "relation": "depends_on"},
+    {"source": "SYNTH_DB.MART.UNTRACKED_KPI", "target": "SYNTH_DB.RAW.MISSING_UPSTREAM", "relation": "depends_on"}
+  ]
+}

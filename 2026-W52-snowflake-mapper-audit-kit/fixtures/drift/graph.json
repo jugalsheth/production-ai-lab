@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "description": "Synthetic drifted graph derived from clean fixture with added dashboard, added orphan, and stale upstream",
+    "generated_by": "synthetic-fixture"
+  },
+  "nodes": [
+    {"name": "SYNTH_DB.RAW.EVENTS_A", "domain": "Table", "criticality": "high"},
+    {"name": "SYNTH_DB.RAW.USERS_B", "domain": "Table", "criticality": "high"},
+    {"name": "SYNTH_DB.STG.EVENTS_CLEAN", "domain": "Table", "criticality": "normal"},
+    {"name": "SYNTH_DB.STG.USERS_CLEAN", "domain": "Table", "criticality": "normal"},
+    {"name": "SYNTH_DB.MART.DAILY_METRICS", "domain": "Table", "criticality": "critical"},
+    {"name": "SYNTH_DB.MART.EXEC_SUMMARY_V", "domain": "View", "criticality": "high"},
+    {"name": "SYNTH_DB.MART.NEW_DASHBOARD_V", "domain": "View", "criticality": "normal"},
+    {"name": "SYNTH_DB.RAW.DRIFT_ORPHAN", "domain": "Table", "criticality": "normal"}
+  ],
+  "edges": [
+    {"source": "SYNTH_DB.STG.EVENTS_CLEAN", "target": "SYNTH_DB.RAW.EVENTS_A", "relation": "depends_on"},
+    {"source": "SYNTH_DB.STG.USERS_CLEAN", "target": "SYNTH_DB.RAW.USERS_B", "relation": "depends_on"},
+    {"source": "SYNTH_DB.MART.DAILY_METRICS", "target": "SYNTH_DB.STG.EVENTS_CLEAN", "relation": "depends_on"},
+    {"source": "SYNTH_DB.MART.DAILY_METRICS", "target": "SYNTH_DB.STG.USERS_CLEAN", "relation": "depends_on"},
+    {"source": "SYNTH_DB.MART.EXEC_SUMMARY_V", "target": "SYNTH_DB.MART.DAILY_METRICS", "relation": "depends_on"},
+    {"source": "SYNTH_DB.MART.NEW_DASHBOARD_V", "target": "SYNTH_DB.MART.DAILY_METRICS", "relation": "depends_on"}
+  ]
+}

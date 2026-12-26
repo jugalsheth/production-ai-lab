@@ -1,0 +1,458 @@
+{
+  "checks": [
+    {
+      "counts": {
+        "errors": 0,
+        "snapshot_lag_days": 0.0,
+        "warnings": 0
+      },
+      "findings": [],
+      "id": "evidence_integrity",
+      "one_line": "PASS: 0 integrity error(s), 0 warning(s), snapshot lag 0.0d",
+      "thresholds": {
+        "fail_at": 1,
+        "max_snapshot_lag_days": 7,
+        "warn_at": 1,
+        "warn_snapshot_lag_days": 3
+      },
+      "verdict": "PASS",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "covered_nodes": 6,
+        "domain_ambiguities": 0,
+        "evidence_entries": 6,
+        "graph_nodes": 6,
+        "missing_evidence": 0,
+        "unmapped_evidence": 0,
+        "waived": 0
+      },
+      "findings": [],
+      "id": "coverage",
+      "one_line": "PASS: 0 graph node(s) missing evidence, 0 unmapped evidence entry(ies), 0 domain ambiguity(ies)",
+      "thresholds": {
+        "domain_ambiguity_fail_at": 1,
+        "missing_evidence_fail_at": 1,
+        "missing_evidence_warn_at": 1,
+        "unmapped_evidence_fail_at": 3,
+        "unmapped_evidence_warn_at": 1
+      },
+      "verdict": "PASS",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "never_used": 0,
+        "stale": 0,
+        "total_flagged": 0,
+        "waived": 0
+      },
+      "findings": [],
+      "id": "staleness",
+      "one_line": "PASS: 0 stale object(s) (>90d), 0 never-used object(s)",
+      "thresholds": {
+        "fail_at": 2,
+        "stale_days": 90,
+        "warn_at": 1
+      },
+      "verdict": "PASS",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "orphans": 0,
+        "waived": 0
+      },
+      "findings": [],
+      "id": "orphans",
+      "one_line": "PASS: 0 orphan node(s) with 0 incoming and 0 outgoing edges",
+      "thresholds": {
+        "fail_at": 2,
+        "warn_at": 1
+      },
+      "verdict": "PASS",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "cycles": 0,
+        "dangling_edges": 0,
+        "duplicate_edges": 0,
+        "duplicate_nodes": 0,
+        "read_modify_write_pairs": 0,
+        "self_loops": 0
+      },
+      "findings": [],
+      "id": "structural_integrity",
+      "one_line": "PASS: 0 dangling edge(s), 0 cycle(s), 0 self-loop(s), 0 duplicate edge(s)",
+      "thresholds": {
+        "cycle_fail_at": 1,
+        "dangling_fail_at": 1,
+        "duplicate_edge_warn_at": 1,
+        "self_loop_fail_at": 1
+      },
+      "verdict": "PASS",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "below_floor": 0,
+        "critical_below_floor": 0,
+        "mean_confidence": 0.9989,
+        "waived": 0
+      },
+      "findings": [],
+      "id": "lineage_confidence",
+      "one_line": "PASS: mean confidence 0.9989, 0 node(s) below floor 0.50 (0 critical/high-blast-radius)",
+      "thresholds": {
+        "critical_low_confidence_fail_at": 1,
+        "low_confidence_warn_at": 1,
+        "mean_fail_below": 0.6,
+        "mean_warn_below": 0.75,
+        "node_floor": 0.5
+      },
+      "verdict": "PASS",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "largest_blast_radius": 3,
+        "largest_blast_radius_node": "SYNTH_DB.RAW.EVENTS_A",
+        "risk_amplified_nodes": 0,
+        "waived": 0
+      },
+      "findings": [],
+      "id": "blast_radius_risk",
+      "one_line": "PASS: 0 high-blast-radius node(s) (downstream>=2) carrying staleness/coverage/confidence risk",
+      "thresholds": {
+        "fail_at": 1,
+        "high_blast_radius_min": 2,
+        "warn_at": 1
+      },
+      "verdict": "PASS",
+      "waived_findings": []
+    },
+    {
+      "active_waivers": [],
+      "counts": {
+        "active_waivers": 0,
+        "expired_waivers": 0,
+        "total_waivers": 0
+      },
+      "findings": [],
+      "id": "waiver_hygiene",
+      "one_line": "PASS: 0 active waiver(s), 0 expired waiver(s)",
+      "thresholds": {
+        "expired_fail_at": 1,
+        "expired_warn_at": 1
+      },
+      "verdict": "PASS",
+      "waived_findings": []
+    },
+    {
+      "counts": {
+        "added_edges": 0,
+        "added_nodes": 0,
+        "churn_ratio": null,
+        "regressions": 0,
+        "removed_edges": 0,
+        "removed_nodes": 0
+      },
+      "findings": [],
+      "id": "graph_drift",
+      "one_line": "SKIP: no --baseline graph or prior audit report supplied",
+      "thresholds": {
+        "churn_ratio_fail_at": 0.5,
+        "churn_ratio_warn_at": 0.25,
+        "regression_fail_at": 1,
+        "regression_warn_at": 1
+      },
+      "verdict": "SKIP",
+      "waived_findings": []
+    }
+  ],
+  "drift": null,
+  "graph_snapshot": {
+    "edges": [
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.MART.DAILY_METRICS",
+        "source_domain": "Table",
+        "target": "SYNTH_DB.STG.EVENTS_CLEAN",
+        "target_domain": "Table"
+      },
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.MART.DAILY_METRICS",
+        "source_domain": "Table",
+        "target": "SYNTH_DB.STG.USERS_CLEAN",
+        "target_domain": "Table"
+      },
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.MART.EXEC_SUMMARY_V",
+        "source_domain": "View",
+        "target": "SYNTH_DB.MART.DAILY_METRICS",
+        "target_domain": "Table"
+      },
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.STG.EVENTS_CLEAN",
+        "source_domain": "Table",
+        "target": "SYNTH_DB.RAW.EVENTS_A",
+        "target_domain": "Table"
+      },
+      {
+        "relation": "depends_on",
+        "source": "SYNTH_DB.STG.USERS_CLEAN",
+        "source_domain": "Table",
+        "target": "SYNTH_DB.RAW.USERS_B",
+        "target_domain": "Table"
+      }
+    ],
+    "nodes": [
+      {
+        "criticality": "critical",
+        "domain": "Table",
+        "name": "SYNTH_DB.MART.DAILY_METRICS"
+      },
+      {
+        "criticality": "high",
+        "domain": "View",
+        "name": "SYNTH_DB.MART.EXEC_SUMMARY_V"
+      },
+      {
+        "criticality": "high",
+        "domain": "Table",
+        "name": "SYNTH_DB.RAW.EVENTS_A"
+      },
+      {
+        "criticality": "high",
+        "domain": "Table",
+        "name": "SYNTH_DB.RAW.USERS_B"
+      },
+      {
+        "criticality": "normal",
+        "domain": "Table",
+        "name": "SYNTH_DB.STG.EVENTS_CLEAN"
+      },
+      {
+        "criticality": "normal",
+        "domain": "Table",
+        "name": "SYNTH_DB.STG.USERS_CLEAN"
+      }
+    ]
+  },
+  "impact_simulation": [],
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "json-sort-keys-compact-utf8",
+    "report_sha256": "ace5f2f588da8f69c24feba580e5a95486ff4a0919e0318f965bf102ad9a7de6",
+    "signed": false
+  },
+  "node_scores": [
+    {
+      "age_days": 0.08,
+      "call_count": 310,
+      "confidence_score": 0.9998,
+      "criticality": "critical",
+      "domain": "Table",
+      "downstream_count": 1,
+      "factors": {
+        "recency": 0.9996,
+        "structural": 1.0,
+        "upstream_completeness": 1.0,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.MART.DAILY_METRICS",
+      "upstream_count": 4
+    },
+    {
+      "age_days": 0.04,
+      "call_count": 42,
+      "confidence_score": 0.9999,
+      "criticality": "high",
+      "domain": "View",
+      "downstream_count": 0,
+      "factors": {
+        "recency": 0.9998,
+        "structural": 1.0,
+        "upstream_completeness": 1.0,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.MART.EXEC_SUMMARY_V",
+      "upstream_count": 5
+    },
+    {
+      "age_days": 0.5,
+      "call_count": 120,
+      "confidence_score": 0.9989,
+      "criticality": "high",
+      "domain": "Table",
+      "downstream_count": 3,
+      "factors": {
+        "recency": 0.9972,
+        "structural": 1.0,
+        "upstream_completeness": 1.0,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.RAW.EVENTS_A",
+      "upstream_count": 0
+    },
+    {
+      "age_days": 0.75,
+      "call_count": 85,
+      "confidence_score": 0.9983,
+      "criticality": "high",
+      "domain": "Table",
+      "downstream_count": 3,
+      "factors": {
+        "recency": 0.9958,
+        "structural": 1.0,
+        "upstream_completeness": 1.0,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.RAW.USERS_B",
+      "upstream_count": 0
+    },
+    {
+      "age_days": 0.25,
+      "call_count": 64,
+      "confidence_score": 0.9994,
+      "criticality": "normal",
+      "domain": "Table",
+      "downstream_count": 2,
+      "factors": {
+        "recency": 0.9986,
+        "structural": 1.0,
+        "upstream_completeness": 1.0,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.STG.EVENTS_CLEAN",
+      "upstream_count": 1
+    },
+    {
+      "age_days": 1.25,
+      "call_count": 48,
+      "confidence_score": 0.9972,
+      "criticality": "normal",
+      "domain": "Table",
+      "downstream_count": 2,
+      "factors": {
+        "recency": 0.9931,
+        "structural": 1.0,
+        "upstream_completeness": 1.0,
+        "volume": 1.0
+      },
+      "object": "SYNTH_DB.STG.USERS_CLEAN",
+      "upstream_count": 1
+    }
+  ],
+  "overall": {
+    "check_verdict_counts": {
+      "FAIL": 0,
+      "PASS": 8,
+      "SKIP": 1,
+      "WARN": 0
+    },
+    "exit_code": 0,
+    "non_deletion_claim": "Audit verdicts reflect only supplied graph and telemetry snapshots. Absence of evidence or staleness is an investigation signal, never proof that an object is safe to drop (deletion_verdict: not_proven).",
+    "summary_counts": {
+      "active_waivers": 0,
+      "cycles": 0,
+      "dangling_edges": 0,
+      "domain_ambiguities": 0,
+      "evidence_entries": 6,
+      "evidence_integrity_errors": 0,
+      "expired_waivers": 0,
+      "graph_edges": 5,
+      "graph_nodes": 6,
+      "mean_confidence": 0.9989,
+      "missing_evidence": 0,
+      "orphan_nodes": 0,
+      "risk_amplified_nodes": 0,
+      "stale_objects": 0,
+      "unmapped_evidence": 0
+    },
+    "verdict": "PASS"
+  },
+  "provenance": {
+    "as_of": "2026-12-25T00:00:00Z",
+    "clock_source": "evidence_extracted_at",
+    "evidence_meta": {
+      "extracted_at": "2026-12-25T00:00:00Z",
+      "source": "SYNTHETIC_ACCESS_HISTORY",
+      "window_days": 90
+    },
+    "graph_meta": {
+      "description": "Synthetic clean warehouse dependency graph for Mapper W4 audit kit",
+      "generated_by": "synthetic-fixture"
+    },
+    "inputs": {
+      "evidence_sha256": "c5866233afd5c0fbb674b03cdc5346ec9768459d4dc95263183a8b1976fd7680",
+      "graph_sha256": "5be8e6c787cf9318330a2378794509867875ad034542d033673868f3e6c17c32"
+    },
+    "policy_id": "default-v1",
+    "policy_pack": "default",
+    "policy_sha256": "fee4a33e902fbb6c6434c8a476f45d64a27ab2f5adec242f010623d6497995db",
+    "resolved_policy": {
+      "high_blast_radius_min": 2,
+      "max_snapshot_lag_days": 7,
+      "policy_id": "default-v1",
+      "stale_days": 90,
+      "thresholds": {
+        "blast_radius_risk": {
+          "fail_at": 1,
+          "warn_at": 1
+        },
+        "coverage": {
+          "domain_ambiguity_fail_at": 1,
+          "missing_evidence_fail_at": 1,
+          "missing_evidence_warn_at": 1,
+          "unmapped_evidence_fail_at": 3,
+          "unmapped_evidence_warn_at": 1
+        },
+        "evidence_integrity": {
+          "fail_at": 1,
+          "warn_at": 1
+        },
+        "graph_drift": {
+          "churn_ratio_fail_at": 0.5,
+          "churn_ratio_warn_at": 0.25,
+          "regression_fail_at": 1,
+          "regression_warn_at": 1
+        },
+        "lineage_confidence": {
+          "critical_low_confidence_fail_at": 1,
+          "low_confidence_warn_at": 1,
+          "mean_fail_below": 0.6,
+          "mean_warn_below": 0.75,
+          "node_floor": 0.5
+        },
+        "orphans": {
+          "fail_at": 2,
+          "warn_at": 1
+        },
+        "staleness": {
+          "fail_at": 2,
+          "warn_at": 1
+        },
+        "structural_integrity": {
+          "cycle_fail_at": 1,
+          "dangling_fail_at": 1,
+          "duplicate_edge_warn_at": 1,
+          "self_loop_fail_at": 1
+        },
+        "waiver_hygiene": {
+          "expired_fail_at": 1,
+          "expired_warn_at": 1
+        }
+      },
+      "waivers": [],
+      "warn_snapshot_lag_days": 3
+    }
+  },
+  "schema_version": "mapper-w4-audit/1.0",
+  "tool_version": "1.0.0"
+}
