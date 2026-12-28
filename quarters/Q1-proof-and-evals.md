@@ -36,14 +36,14 @@ The whole chain was re-run from a fresh checkout of `main` (HEAD `968c31b`, the 
 | Check | Build time (Dec 25) | Fresh re-run (Dec 28) |
 | --- | --- | --- |
 | W1 extractor parity | 4/4 | 4/4 PASS |
-| W2 graph parity | 5/5 | 4/5 PASS + 1 SKIP (see note) |
+| W2 graph parity | 5/5 | 5/5 PASS |
 | W3 unused-procedure parity | 5/5 | 5/5 PASS |
 | W4 audit-kit parity | 6/6 | 6/6 PASS |
 | W4 pytest | 14/14 | 14/14 PASS |
 | W4 clean / dirty / drift fixtures | 8P/0F/1S · 1P/2W/5F/1S · 3P/3W/3F, churn 33.33%, 8 regressions | identical, incl. mean confidence 0.9989 / 0.6730 |
 | W4 provenance `--verify` | passes valid, exit 3 on tamper | VERIFIED on all three freshly generated reports; tamper still exits 3 |
 
-Note on the W2 SKIP: parity check 4 validates the DOT output with Graphviz (`dot -Tcanon`) and skips when Graphviz is not installed. The re-run machine has no Graphviz, so the check reported SKIP — a skip, not a pass, per the lab's own discipline. The other four W2 checks (fixture match, W1-edges hand-computed values, determinism, DOT round-trip) all passed.
+One honest wrinkle: W2's parity check 4 validates the DOT output with Graphviz (`dot -Tcanon`) and reports SKIP when Graphviz is absent. The re-run machine initially had no Graphviz and the check did skip; after installing Graphviz it was re-run and passed, giving the clean 5/5 above. A skip was never counted as a pass.
 
 ## What Q1 proved
 
