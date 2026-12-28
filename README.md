@@ -29,8 +29,9 @@ Does the AI actually work, and how would you know? Flagship: an open-source Snow
 | 2026-W50 | [Snowflake unused-procedure detection](2026-W50-snowflake-unused-procedure-detection/) | Missing from one window is a candidate, not a deletion. The synthetic fixture separates 4 observed procedures, 3 candidates, 1 dropped, 1 ambiguous overloaded name, and 1 orphan. Parity 5/5. |
 | 2026-W51 | [EvalSpec mini](2026-W51-evalspec-mini/) | Two scores under one benchmark name can be comparable, not comparable, or unanswerable. An original checker on EvalSpec's field tiers (arXiv:2612.11906): 12 synthetic pairs split 4 / 6 / 2, and missing metadata never passes. Parity 6/6. |
 | 2026-W52 | [raven-audit mini](2026-W52-raven-audit-mini/) | Grading a compressed summary instead of the full agent run: a stand-in audit plants 45 labelled defects in synthetic trajectories and judges them full-text vs 128-token chunk projection. The projection keeps tool-sequence defects (18/18) and is blind to defects carried in dropped fields — arguments, results, costs (0/27) — at 14% of the tokens. Parity 6/6. |
+| 2026-W52 | [Snowflake mapper audit kit](2026-W52-snowflake-mapper-audit-kit/) | A dependency graph without an audit layer is a story you cannot verify. Nine deterministic checks over the W1–W3 graph and usage evidence — coverage, staleness, orphans, drift, blast radius — with tamper-evident provenance: SHA-256 input digests and a canonical report hash, verifiable offline with `--verify`. Clean fixture 8 PASS / 0 FAIL; dirty fixture catches 5 FAILs including a corrupt evidence record. Parity 6/6, 14/14 tests. |
 
-Next: Mapper W4 — audit kit + README.
+Next: Q2 — Agents that don't lie. Q1 rollup: [quarters/Q1-proof-and-evals.md](quarters/Q1-proof-and-evals.md).
 
 
 ## The rule
